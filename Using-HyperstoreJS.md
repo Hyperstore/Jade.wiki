@@ -11,7 +11,7 @@ var hyperstore = require('hyperstore');
 
 var store = new hyperstore.Store();
 var schema = {
-    "LibrarySchema" : {
+        "id" : "LibrarySchema",
        	"Library" : {    		 // Library entity
         	"properties" : [
            		"name" : "string" 	// with property name of type string
@@ -28,7 +28,6 @@ var schema = {
             	title : "string"
             ]
         }
-    }
 };
 
 var data = { // Library element
