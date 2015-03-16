@@ -276,7 +276,7 @@ Differents things are happened :
 3 - The diagnostic message has some format pattern. {$min} means replace this by the value of the min property.
 4 - The property definition overrides default values of the the min and max properties.
 
-** Constraint message**
+**Constraint message**
 We have saw a message can contain format pattern like {$min} which reference a property value of the current constraint. But you can use another pattern to include property of element being checked. By using the {name} (without $), you can reference a property value of the current cheked element. Some built-in pattern are available :
 * {propertyName} include the name of the property being checked.
 * {value} include the checked value (In a property constraint)
