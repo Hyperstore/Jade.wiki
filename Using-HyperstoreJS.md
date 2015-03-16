@@ -62,12 +62,12 @@ finally {
 
 ## Schema definition
 
-A schema is defined inside the `schemas` property by defining a property representing the schema name ("LibrarySchema" in the previous sample). The schema definition is containing inside this property.
+A schema is a json object with a required id property ("LibrarySchema" in the previous sample) and a list of entities and/or relationships definition. 
 
 A schema can contains three kind of definitions :
  - An entity : An object with an id.
- - A relationship : **Hyperstore** needs a relationship definition to manage entities dependencies. By default, an implicit relationship definition is created whenever your define a reference between two entities. But **Hyperstore** is working like an Hypergraph, a relationship can also have dependencies. In this case, you must define it explicitely.
- - A value object : A value object is a type definition. In the [DDD](http://martinfowler.com/bliki/ValueObject.html) semantic, it's an immutable type (simple or complex) without identity. In the **Hyperstore** context, it represents a type with its definition, how it can be serialized in JSon and an optional list of constraints.
+ - A relationship : **Hyperstore** needs a relationship definition to manage entities dependencies. By default, an implicit relationship definition is created whenever your define a reference between two entities. But since **Hyperstore** works like an Hypergraph, a relationship can also have dependencies. In this case, you must define it explicitely.
+ - A value object : A value object is a type definition. In the [DDD](http://martinfowler.com/bliki/ValueObject.html) semantic, it's a type (simple or complex) without identity. In the **Hyperstore** context, it represents a type with its definition, how it can be serialized in JSon and an optional list of constraints.
 
 > All javascript primitive types are value objects.
 
@@ -76,9 +76,9 @@ Enities and relationships are defined directly in the schema property while valu
 
 ### Value object definitions
 
-Value object are defined with the `types` property. All value object are parsing before every other definition regardless the property is defined in the object definition. A value object can define the following properties :
+Value objects are defined with the `types` property. All value object are parsing before every other definition regardless the property is defined in the object definition. A value object can define the following properties :
 * It can inherit from another value object with the `type` property.
-* It may have a custom serialization. Serialization is used to persist data in the event process to emit the value of a modified property. If no serialization process is defined, the json serialization mechanism will be used (or the inherit serialization process if any). To specify a custom serialization, you must define both a `serialize` and a `deserialize` method. This methods are the following signatures :
+* It may have a custom serialization. Serialization is used to persist data in the event process to emit the value of a modified property. If no serialization process is defined, the json serialization mechanism will be used (or the inherit serialization process if any). To specify a custom serialization, you must define both a `serialize` and a `deserialize` methods. This methods have the following signatures :
 ```js
 serialize(val) { // val is the valueobject
 	return val;    // return a json primitive type (string, number, json object as string)
@@ -87,20 +87,20 @@ deserialize(ctx) {     // A serialization context { domain:current domain, id:pa
 	return ctx.value;    // the deserialized value
 }
 ```
-* It may have a list of constraints with the property `constraints`. Constraint definitions are described in the next section.
+* A list of constraints can be defined with the property `constraints`. Constraint definitions are described in the next section.
 
 **Email value object definition sample**
-An email value object has the following specificity :
+An email value object has the following rules :
   1 - It's a string.
   2 - It has no specific serialization
-  3 - It has a specific format which can be validated
+  3 - It has a specific format used to validate its value.
 
 With this informations, we can define an email :
 ```JS
-$types : {
+types : {
 	"email" : {
-    	type : "string", // inherit from primitive type string
-        constraints : { // It has a constraint
+    	  type : "string", // it's a string
+          constraints : { // It has a constraint
         	"malformed email address {$value} for property {propertyName}." : {
             	check : function(value) {  // arguments are (newValue, oldValue, context)
                 	var re = /xx/;			// because it's a property constraint. See below
