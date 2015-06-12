@@ -9,7 +9,7 @@ Une initiative JSON Schema a émergé ambitionnant a minima de lister les ingré
 # JSON AS DOMAIN
 Le projet JADE (JSON AS DOMAIN) a pour ambition d’assaisonner le format JSON. La fin est de dépasser le cadre simple d’une schématisation des données, déjà répondu par JSON Schema.
 
-Le projet JADE prétend offrir la possibilité de définir un langage. Les documents JSON seront des pages de livres écrits dans ce langage.
+Le projet JADE prétend offrir la possibilité de définir un langage. Les documents JSON seront des pages de livres écrites dans ce langage.
 #HISTORIQUE
 Le projet JADE est une déclinaison JavaScript du projet Hyperstore. Ce projet dote l’environnement  Microsoft d’une plateforme de modélisation de nouvelle génération. Cette qualification est motivée par les faits suivants :
 +    Si Microsoft délivre bien des outils permettant la définition de DSL (Domain Specific Language) et leur manipulation (Génération de code…), ces derniers sont dédiés à leur logiciel de développement Visual Studio et ne sont pas enclins à des mécaniques collaboratives
