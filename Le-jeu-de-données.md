@@ -519,3 +519,6 @@ Le résultat de l'exécution est le suivant
     }
 
 Nous retrouvons bien des instances d'*Item*s avec pour chaque propriété une valeur *qualifiée*.
+
+Vous retrouverez le code du tutoriel à cette adresse:
+https://github.com/Hyperstore/Jade/tree/master/poc/lejeudedonnees
