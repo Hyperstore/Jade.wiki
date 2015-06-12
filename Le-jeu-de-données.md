@@ -35,4 +35,27 @@ Le magasin de données dit Store est un tableau en mémoire chargeant les schém
     var store = new hyperstore.Store();
 
 Un magasin de données permet le chargement de schémas de données et de données les respectant.
-Le chargement d’un schéma passe par l’appel à la méthode 'loadSchema'.
+Le chargement d’un schéma passe par l’appel à la méthode `loadSchema`.
+
+    var _schema = {
+        id: "MySchema", // [required] schema unique identifier
+        Application: {
+            properties: {
+                name: "string"
+            },
+            references: {
+                Data: {
+                    end: "Configuration",
+                    kind: "1=>1"
+                },
+            }
+        },
+        Configuration: {
+            properties : {
+                property1 : { type: "string" }
+            }
+        }
+    };
+    var _schema = store.loadSchema(_schema);
+
+Le chargement de données respectant ce schéma se fait via l’appel à la méthode `createDomain`### .
