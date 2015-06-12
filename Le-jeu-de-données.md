@@ -2,5 +2,20 @@
 Ce tutoriel a pour fin une mise en pratique sommaire de JADE.
 # JSON
 Le format JSON est de fait un format simple. Dédié à l’échange d’information, il se base sur un couple, commun et éprouvé en informatique, la clef valeur.
-Cette simplicité accompagnée de l’adoption massive de JavaScript l’a popularisée. Mais elle a bien entendu un prix, le format JSON est fade. 
+
+Cette simplicité accompagnée de l’adoption massive de JavaScript l’a popularisée. Mais elle a bien entendu un prix, le format JSON est fade.
+ 
 Une initiative JSON Schema a émergé ambitionnant a minima de lister les ingrédients a priori mis dans un document. Mais aujourd’hui, d’autres perspectives sont permises.
+# JSON AS DOMAIN
+Le projet JADE (JSON AS DOMAIN) a pour ambition d’assaisonner le format JSON. La fin est de dépasser le cadre simple d’une schématisation des données, déjà répondu par JSON Schema.
+
+Le projet JADE prétend offrir la possibilité de définir un langage. Les documents JSON seront des pages de livres écrits dans ce langage.
+#HISTORIQUE
+Le projet JADE est une déclinaison JavaScript du projet Hyperstore. Ce projet dote l’environnement  Microsoft d’une plateforme de modélisation de nouvelle génération. Cette qualification est motivée par les faits suivants :
++    Si Microsoft délivre bien des outils permettant la définition de DSL (Domain Specific Language) et leur manipulation (Génération de code…), ces derniers sont dédiés à leur logiciel de développement Visual Studio et ne sont pas enclins à des mécaniques collaboratives
++    Hyperstore est basé sur un hypergraphe et il suit le gabarit d’architecture CQRS (Command Query Responsability Segregation)
+#PERSPECTIVES
+Si JADE est introduit via l’amour qu’elle porte au format JSON, elle est polygame. En effet, le format JSON n’est qu’un format de données, JADE quant à elle est avant tout une implémentation JavaScript d’une boite à outils aidant la définition de langages (DSL).
+#INSTALLATION
+JADE est actuellement disponible à partir d’un package node.js
+    npm install hyperstore
