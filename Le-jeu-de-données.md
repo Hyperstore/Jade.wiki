@@ -445,3 +445,38 @@ Un cadre de travail permet de charger des données temporairement. Dans le cadre
 Pour se faire, nous allons utiliser un document JSON dédié.
 
 ###Utilisation d’un cadre de travail
+Nous allons produire un nouveau JSON, nous n’allons pas redéfinir notre entité *Item*, nous allons reposer sur la mécanique de fusion intégrée à JADE. Celle-ci se base sur les clefs indiquées via l’attribut *isKey* au sein du schéma d’un domaine.
+
+Ainsi, le document ci-dessous permet de qualifier chacune des propriétés sans pour autant avoir besoin de re-préciser leur type ou toute autre information.
+
+    {
+        "name": "Todo",
+        "Data": {
+            "id": "TodoDataId",
+            "Entities": [ {
+                    "name": "Item",
+                    "repeat": 2,
+                    "Properties": [
+                        { "name": "id", "stringQualifier": { } },
+                        { "name": "title", "wordQualifier": { "syllables": 2 } },
+                        { "name": "status", "boolQualifier": { } }
+                    ]
+                }
+            ]
+        }
+    }
+
+Nous allons charger ce document à travers un cadre de travail dédié (scope).
+
+    var scope = new Hyperstore.DomainScope(domain, "ChanceScope");
+    var jsonChanceData = require('./data/data.chance.json');
+    scope.loadFromJson(jsonChanceData);
+    // […]
+    scope.unload();
+
+Ce document désormais chargé, les propriétés de mon domaine (*id*, *title*, *status*) sont désormais qualifiées dans le scope.
+La méthode `unload` permet de décharger un scope, pour appliquer les modifications qui ont eu lieu dans ce dernier, il suffit de passer le paramètre `true`.
+##Générer un jeu de données
+Disposant désormais de données qualifiées, nous pouvons générer un jeu *pertinent* de données.
+Pour se faire, nous allons parcourir notre domaine, et faire appel pour chaque propriété à son *Qualifier*.
+
