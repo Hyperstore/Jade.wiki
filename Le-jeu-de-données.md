@@ -19,4 +19,20 @@ Le projet JADE est une déclinaison JavaScript du projet Hyperstore. Ce projet d
 Si JADE est introduit via l’amour qu’elle porte au format JSON, elle est polygame. En effet, le format JSON n’est qu’un format de données, JADE quant à elle est avant tout une implémentation JavaScript d’une boite à outils aidant la définition de langages (DSL).
 #INSTALLATION
 JADE est actuellement disponible à partir d’un package node.js
+
     npm install hyperstore
+
+Le reste du document tirera partie de ce dernier pour présenter des extraits de code mettant en pratique JADE.
+#MISE EN ROUTE
+JADE s’appuie sur une poignée de concepts : 
++    Magasin de données (Store)
++    Schéma (Schema)
++    Domaine (Domain) Ensemble de données respectant un schéma particulier
+
+##Le magasin de données
+Le magasin de données dit Store est un tableau en mémoire chargeant les schémas de données et les données les respectant.
+
+    var store = new hyperstore.Store();
+
+Un magasin de données permet le chargement de schémas de données et de données les respectant.
+Le chargement d’un schéma passe par l’appel à la méthode 'loadSchema'.
