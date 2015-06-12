@@ -479,3 +479,43 @@ La méthode `unload` permet de décharger un scope, pour appliquer les modificat
 Disposant désormais de données qualifiées, nous pouvons générer un jeu *pertinent* de données.
 Pour se faire, nous allons parcourir notre domaine, et faire appel pour chaque propriété à son *Qualifier*.
 
+    var entities = {};
+    scope.root.Data.Entities.forEach(function (x) {
+  
+        var entityName_s = x.name + 's';
+        entities[entityName_s] = [];   
+    
+        for (var i = 0; i < x.repeat; i++) {
+            var json = {};
+        
+            x.Properties.forEach(function (y) {
+            
+                var qualifier = y.qualifier;
+                if (!qualifier)
+                    return;
+            
+                json[y.name] = qualifier.qualify;
+            });
+        
+            entities[entityName_s].push(json);
+        }
+    });
+
+Le résultat de l'exécution est le suivant
+
+    {
+        "Items": [
+            {
+                "id": "qWzLZH123",
+                "title": "avonu",
+                "completed": true
+            },
+            {
+                "id": "aRlniva155",
+                "title": "hupin",
+                "completed": false
+            }
+        ]
+    }
+
+Nous retrouvons bien des instances d'*Item*s avec pour chaque propriété une valeur *qualifiée*.
