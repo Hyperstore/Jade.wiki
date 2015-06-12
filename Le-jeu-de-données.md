@@ -30,11 +30,10 @@ JADE s’appuie sur une poignée de concepts :
 +    Domaine (Domain) Ensemble de données respectant un schéma particulier
 
 ##Le magasin de données
-Le magasin de données dit Store est un tableau en mémoire chargeant les schémas de données et les données les respectant.
+Le magasin de données dit Store est un tableau en mémoire chargeant à la fois les schémas de données et les données les respectant.
 
     var store = new hyperstore.Store();
 
-Un magasin de données permet le chargement de schémas de données et de données les respectant.
 Le chargement d’un schéma passe par l’appel à la méthode `loadSchema`.
 
     var _schema = {
@@ -116,7 +115,7 @@ Ainsi `1=>1` se traduit dans notre exemple par une instance de l’entité Appli
 ###Les contraintes
 Même si JADE se veut vulgarisatrice, un langage ne se réduit pas à un alphabet. Si dans le cadre de ce document, le schéma d’un domaine est présenté via la saisie d’un document JSON. Cela est réducteur, JADE accompagne cette saisie par l’utilisation de JavaScript.
 
-Il est ainsi possible d’associer à une entité des comportements et spécialement des contraintes. Par ce biais, il est alors possible de dépasser le cadre d’un vocabulaire pour atteindre celui d’une grammaire.
+Il est ainsi possible d’associer à une entité des comportements et tout spécialement des contraintes. Par ce biais, il est alors possible de dépasser le cadre d’un vocabulaire pour atteindre celui d’une grammaire.
 
 Les contraintes seront présentées dans un autre document.
 ##La définition d’un domaine
@@ -212,7 +211,7 @@ Le schéma
     }
 
 Ce schéma permet de définir une entité de type dit simple. C’est une entité composée de propriétés de type : `string`, `number`, `boolean`.
-Cela est suffisant pour l’exemple. Par la suite, ce schéma évoluera pour adresser un scope plus large de situation.
+Cela est suffisant pour l’exemple. Par la suite, ce schéma évoluera pour adresser un scope plus large de situations.
 
 Au niveau de la définition des propriétés, une nouvelle syntaxe est présentée : `{ type: "string", isKey: true }`. Cette syntaxe permet de détailler les caractéristiques de la propriété. La syntaxe clef valeur permet seulement de préciser son type. L’attribut `isKey` permet d’identifier la propriété comme une clef.
 Par la suite, elle pourra être utilisée par des mécaniques de fusion de données, ou d’archivage.
@@ -251,9 +250,9 @@ Pour qualifier une propriété avec ce nouveau type, il suffit d’utiliser la d
 
 Le plus compliqué semble être la gymnastique à réaliser entre les termes qui sont ceux de notre formalisme et ceux qui proviennent de JADE.
 
-Le fait de permettre pour la clef `type` une saisie étendue d’informations, il est possible dès lors d’y ajouter ses propres attributs tels que *values* qui liste les valeurs attendus associé à un type enum.
+Le fait de permettre pour la clef `type` une saisie étendue d’informations, il est possible dès lors d’y ajouter ses propres attributs tels que *values* qui liste les valeurs attendues associées à un type enum.
 L’attribut *defaultValue* propose quant à lui de spécifier une valeur par défaut lors de l’instanciation d’un type.
-Dans notre cas, par défaut une propriété se verra associé le type `string`.
+Dans notre cas, par défaut une propriété se verra associée le type `string`.
 Une fois, le schéma défini, il est temps de se lancer dans une mise en œuvre de celui-ci.
 ##Définition d’un document
 Pour se faire, nous créons un document JSON. Nous allons pour l’exemple définir une seule donnée : *Item*.
@@ -329,9 +328,9 @@ JADE permet d’étendre un domaine. Cette extension a plusieurs visages : *exte
 ###Extension d’un schéma
 Vous pouvez souhaiter enrichir un schéma de domaine déjà défini. Cette extension permet d’ajouter de nouvelles entités, de nouvelles associations, mais également de modifier ce qui a déjà été défini (ajout de nouvelles contraintes, ajout d’une propriété…).
 
-Dans le cas de notre exemple, nous allons définir une extension de schéma qui va nous permettre de qualifier les données. Nous pourrons ainsi produire des jeux de données *pertinents*. Nous nous n’attendons pas à retrouver les mêmes chaines de caractères pour une propriété *prénom* de type `string` et une propriété *adresse* de type `string`.
+Dans le cas de notre exemple, nous allons définir une extension de schéma qui va nous permettre de qualifier les données. Nous pourrons ainsi produire des jeux de données *pertinents*. Nous ne nous attendons pas à retrouver les mêmes chaines de caractères pour une propriété *prénom* de type `string` et une propriété *adresse* de type `string`.
 
-Notre nouveau schéma va étendre le premier schéma via l’utilisation du mot clef `extends`.
+Notre nouveau schéma va étendre le premier via l’utilisation du mot clef `extends`.
 Ensuite nous allons ajouter une référence à l’entité *Property* qui pointera vers une entité *Qualifier*.
 Cette entité *Qualifier* permettra de qualifier la propriété.
 
